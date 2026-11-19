@@ -89,6 +89,15 @@ offpunk1 = {
                 "prompt_on" :       ["yellow"],
                 "prompt_off" :      ["green"],
 
+                "window_title_protocol_gemini": ["blue"],
+                "window_title_protocol_local": ["red"],
+                "window_title_protocol_https": ["yellow"],
+                "window_title_protocol_http": ["yellow"],
+                "window_title_protocol_ftp": ["blue"],
+                "window_title_protocol_gopher": ["blue","faint"],
+                "window_title_protocol_finger": ["blue","faint"],
+                "window_title_protocol_spartan": ["blue","faint"],
+
                 "_table_style":      "unicode",
              }  
 
@@ -107,6 +116,15 @@ yellow = {
                 "blockquote" :      ["italic"],
                 "prompt_on" :       ["green","bold"],
                 "prompt_off" :      ["red","bold"],
+
+                "window_title_protocol_gemini": ["yellow"],
+                "window_title_protocol_local": ["red"],
+                "window_title_protocol_https": ["yellow","faint"],
+                "window_title_protocol_http": ["yellow","faint"],
+                "window_title_protocol_ftp": ["yellow"],
+                "window_title_protocol_gopher": ["yellow"],
+                "window_title_protocol_finger": ["yellow"],
+                "window_title_protocol_spartan": ["yellow"],
 
                 "_table_style":      "unicode",
         }
@@ -128,6 +146,15 @@ cyan =   {
                 "prompt_on" :       ["green","bold"],
                 "prompt_off" :      ["blue","bold"],
 
+                "window_title_protocol_gemini": ["cyan","bold"],
+                "window_title_protocol_local": ["blue","faint"],
+                "window_title_protocol_https": ["yellow"],
+                "window_title_protocol_http": ["yellow"],
+                "window_title_protocol_ftp": ["cyan","bold"],
+                "window_title_protocol_gopher": ["cyan","bold"],
+                "window_title_protocol_finger": ["cyan","bold"],
+                "window_title_protocol_spartan": ["cyan","bold"],
+
                 "_table_style":      "unicode",
         }
 
@@ -146,6 +173,15 @@ bw =   {
                 "blockquote" :      ["italic"],
                 "prompt_on" :       ["bold"],
                 "prompt_off" :      ["faint"],
+
+                "window_title_protocol_gemini": ["background_white", "black"],
+                "window_title_protocol_local": ["background_white", "black","faint"],
+                "window_title_protocol_https" : ["background_white", "black", "faint"],
+                "window_title_protocol_http" : ["background_white", "black", "faint"],
+                "window_title_protocol_ftp" : ["background_white", "black"],
+                "window_title_protocol_gopher" : ["background_white", "black"],
+                "window_title_protocol_finger" : ["background_white", "black"],
+                "window_title_protocol_spartan" : ["background_white", "black"],
 
                 "_table_style":      "ascii",
         }
