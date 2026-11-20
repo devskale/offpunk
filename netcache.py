@@ -456,6 +456,11 @@ def _fetch_curl(url, verify=True, headers={}, timeout=DEFAULT_TIMEOUT, cookies=N
             # Lot of error code withourt any cache
             print("Curl error %s"%err.returncode)
             return None
+        elif err.returncode == 35:
+            # Curl SSL error
+            print("Curl Error 35: A problem occurred somewhere in the SSL/TLS handshake.")
+            print(err.sderr.decode())
+            return None
         else:
             raise CurlError(err.returncode, err.stderr.decode().strip())
     return cache, url
