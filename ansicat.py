@@ -580,9 +580,8 @@ class AbstractRenderer:
         if is_local(self.url):
             splitpath = self.url.split("/")
             filename = splitpath[-1]
-            return "local > " + filename
-        protocol = self.url.split("://")[0]
-        return protocol + " > " + find_root(self.url,return_value="name")
+            return filename
+        return find_root(self.url,return_value="name")
 
     # This function return a list of URL which should be downloaded
     # before displaying the page (images in HTML pages, typically)
@@ -651,6 +650,17 @@ class AbstractRenderer:
 
     def _window_title(self, title, info=None):
         title_r = self.representation(term_width(), theme=self.theme,options=self.options)
+
+        protocol = "unknown"
+        if is_local(self.url):
+            protocol = "local"
+        else:
+            protocol = self.url.split("://")[0]
+
+        title_r.open_theme("window_title_protocol_" + protocol)
+        title_r.add_text(protocol + " > " )
+        title_r.close_theme("window_title_protocol_" + protocol)
+
         title_r.open_theme("window_title")
         title_r.add_text(title)
         title_r.close_theme("window_title")
@@ -1323,7 +1333,7 @@ class ImageRenderer(AbstractRenderer):
             body = wtitle + "\n" + self.get_body(mode=mode)
             return body
         else:
-            print(self._window_title(wtitle))
+            print(wtitle) #_window_title() called already from get_formatted_title()
             terminal_image(self.body)
             return True
 
