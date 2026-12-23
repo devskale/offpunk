@@ -376,6 +376,8 @@ CURL_BAD_SSL = 60
 CURL_MAX_FILE_SIZE_EXCEEDED = 63
 CURLE_COULDNT_RESOLVE_HOST = 6
 CURLE_COULDNT_CONNECT = 7
+CURLE_TIMEOUT = 28
+CURLE_CONNECTS = [CURLE_COULDNT_CONNECT,CURLE_COULDNT_RESOLVE_HOST,CURLE_TIMEOUT]
 
 class CurlError(Exception):
     pass
@@ -448,7 +450,7 @@ def _fetch_curl(url, verify=True, headers={}, timeout=DEFAULT_TIMEOUT, cookies=N
         elif err.returncode == CURL_WRITE_ERROR:
             #There’s a write error so we don’t have any cache, we return none
             return None
-        elif err.returncode in [CURLE_COULDNT_RESOLVE_HOST,CURLE_COULDNT_CONNECT]:
+        elif err.returncode in CURLE_CONNECTS:
             #Could not connect thus not any cache available
             print("Could not connect to %s"%url)
             return None
