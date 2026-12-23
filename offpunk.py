@@ -2328,7 +2328,16 @@ Use "view XX" where XX is a number to view information about link XX.
                 validity = int(args[0])
         else:
             validity = 0
-        self.call_sync(refresh_time=validity)
+
+        self.sync_only = True
+        try:
+            self.call_sync(refresh_time=validity)
+        finally:
+            # We are in interactive mode, so user might press ^C
+            # and interrupt sync with KeyboardInterrupt exception.
+            # Restore sync_only to False in any case so "tour", "view"
+            # and similar commands keep displaying downloaded pages.
+            self.sync_only = False
 
     def call_sync(self, refresh_time=0, depth=1, lists=None):
         # fetch_url is the core of the sync algorithm.
@@ -2435,7 +2444,6 @@ Use "view XX" where XX is a number to view information about link XX.
                     if add_to_tour(l):
                         self.list_rm_url(l, list)
 
-        self.sync_only = True
         if not lists:
             lists = self.list_lists()
         # We will fetch all the lists except "archives" and "history"
@@ -2474,7 +2482,6 @@ Use "view XX" where XX is a number to view information about link XX.
         # tour should be the last one as item my be added to it by others
         fetch_list("tour", validity=refresh_time, depth=depth)
         print(_("End of sync"))
-        self.sync_only = False
 
     def do_EOF(self, arg):
         print()
