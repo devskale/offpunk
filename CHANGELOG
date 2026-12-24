@@ -13,7 +13,7 @@
 - FIX: The "history_size" and "archives_size" options now limit the number of entries in their respective lists exactly (by Noelle Leigh)
 - FIX: searching in gopher is now possible for multiple words (by JMCS)
 - CLEANUP: removing unused options (by Noelle Leigh)
-- Better Curl error handling in netcache.
+- Better Curl errors handling in netcache.
 - add protocol of a page in its title (by JMCS)
 
 ## 3.2 - July 22nd 2026
