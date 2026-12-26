@@ -15,8 +15,8 @@ And at some point I'm out of pages to read, have written what I wanted to write.
 
 ## Why offline mode at home?
 It really comes down to self moderation. I have the privilege of having developed a life that doesn't require me to do wage labor, by reducing my financial needs well below the poverty line and to a degree that the social benefits in my country are enough for me to thrive.
-This means I still do "work". I do volunteer work as a social worker, I do community work, I make art, I do care work for my child. And I had to make this shift because capitalism was slowly killing me. But it also means I have an abundance of time at my disposal. And I am highly suceptible to screen addiction. I can spend 18h straight reading into a rabbithole of some special interest of mine and be burned out for days afterwards.
-Limiting myself to offline mode means every endevour on gemini has a defined end. There is a point in my reading, exploring and writing where I am "done for now" and can close my laptop to do other things. And it means when I think about logging back on I know, the longer I wait inbetween, the more rewarding it will be.
+This means I still do "work". I do volunteer work as a social worker, I do community work, I make art, I do care work for my child. And I had to make this shift because capitalism was slowly killing me. But it also means I have an abundance of time at my disposal. And I am highly susceptible to screen addiction. I can spend 18h straight reading into a rabbithole of some special interest of mine and be burned out for days afterwards.
+Limiting myself to offline mode means every endeavour on gemini has a defined end. There is a point in my reading, exploring and writing where I am "done for now" and can close my laptop to do other things. And it means when I think about logging back on I know, the longer I wait inbetween, the more rewarding it will be.
 It really is my way of dealing with the "refresh page for dopamine" slot machine mechanism.
 
 
