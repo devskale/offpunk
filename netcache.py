@@ -435,13 +435,14 @@ def _fetch_curl(url, verify=True, headers={}, timeout=DEFAULT_TIMEOUT, cookies=N
     # curl only write its output as-is, it DOES NOT re-encode output to utf-8 like python-requests.
     # Response with non-unicode charset may crash with UnicodeDecodeError when python read the output file.
     cache = get_cache_path(url)
-    cmd += [url, "-o", cache]
+    cmd += ["-o", cache]
     # save the Last-Modified time as the file modification time
     cmd += ["--remote-time"]
     # if we already have it, make a conditional request
     if os.path.isfile(cache):
         cmd += ["-z", cache]
     cmd += extra_args
+    cmd += ["--", url]
     try:
         subprocess.run(cmd, capture_output=True, check=True)
     except Exception as err:
