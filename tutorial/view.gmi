@@ -124,7 +124,7 @@ Imagine your are reading an article and want to see image with number 7:
 b
 ```
 
-This requies a sixel-compatible terminal that can display images.
+This requires a sixel-compatible terminal that can display images.
 
 ## When Offpunk is not enough
 

@@ -61,7 +61,7 @@ if sys.platform == "win32":
 # stdin, a parameter to do (well-escaped) "%" replacement on the command, a
 # flag requesting that the output go directly to the stdout, and a list of
 # additional environment variables to set.  An additional optional argument can
-# be used to supress output to stderr.
+# be used to suppress output to stderr.
 def run(cmd, *, input=None, parameter=None, direct_output=False, env={}, no_err=False):
     if parameter:
         # Trying to shlex.quote a Windows path constructed with os.path will break
@@ -97,7 +97,7 @@ def run(cmd, *, input=None, parameter=None, direct_output=False, env={}, no_err=
         subprocess.run(cmd, env=e, input=input, shell=True, stdin=stdin, stderr=stderr)
 
 # CMDS is a dic that contains, for each "command" (as a key), the default
-# invocation for this command (including options and, optionnaly, a full path)
+# invocation for this command (including options and, optionally, a full path)
 # If the value for key "command" is None of False, the command cannot be called
 # By default, we populate with all commands we might use. 
 # The CMDS dic must be populated assuming everything is installed.

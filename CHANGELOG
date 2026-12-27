@@ -15,6 +15,8 @@
 - CLEANUP: removing unused options (by Noelle Leigh)
 - Better Curl errors handling in netcache.
 - add protocol of a page in its title (by JMCS)
+- handle Ctrl+C in interactive sync (by link2xt)
+- don’t pass URL starting with "-" as parameters to curl (by link2xt)
 
 ## 3.2 - July 22nd 2026
 PACKAGERS: dependency to "chardet" has been replaced by "charset-normalizer"
