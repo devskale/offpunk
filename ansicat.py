@@ -2495,12 +2495,12 @@ def render(input, path=None, format="auto", mime=None, url=None, mode=None, link
 
 def main():
     descri = _(
-        "ansicat is a terminal rendering tool that will render multiple formats (HTML, \
-            Gemtext, RSS, Gophermap, Image) into ANSI text and colors.\n\
-            When used on a file, ansicat will try to autodetect the format. When used with \
-            standard input, the format must be manually specified.\n\
-            If the content contains links, the original URL of the content can be specified \
-            in order to correctly modify relatives links."
+        "ansicat is a terminal rendering tool that will render multiple formats (HTML, "
+        "Gemtext, RSS, Gophermap, Image) into ANSI text and colors.\n"
+        "When used on a file, ansicat will try to autodetect the format. When used with "
+        "standard input, the format must be manually specified.\n"
+        "If the content contains links, the original URL of the content can be specified "
+        "in order to correctly modify relatives links."
     )
     parser = argparse.ArgumentParser(prog="ansicat", description=descri)
     parser.add_argument(
@@ -2527,8 +2527,10 @@ def main():
     parser.add_argument(
         "--mode",
         metavar="MODE",
-        help=_("Which mode should be used to render: normal (default), full or source.\
-                                With HTML, the normal mode try to extract the article."),
+        help=_(
+            "Which mode should be used to render: normal (default), full or source. "
+            "With HTML, the normal mode try to extract the article."
+        ),
     )
     parser.add_argument(
         "--linkmode",

@@ -281,8 +281,7 @@ class opencache:
                 return True, inpath
             except FileNotFoundError:
                 print(_("Handler program %s not found!") % shlex.split(cmd_str)[0])
-                print(_("You can use the ! command to specify another handler program\
-                        or pipeline."))
+                print(_("You can use the ! command to specify another handler program or pipeline."))
 
                 print(_("You can change the default handler with %s")%change_cmd)
             return False, inpath
@@ -320,16 +319,20 @@ class opencache:
 
 
 def main():
-    descri = _("openk is an universal open command tool that will try to display any file \
-             in the pager less after rendering its content with ansicat. If that fails, \
-             openk will fallback to opening the file with xdg-open. If given an URL as input \
-             instead of a path, openk will rely on netcache to get the networked content.")
+    descri = _(
+        "openk is an universal open command tool that will try to display any file "
+        "in the pager less after rendering its content with ansicat. If that fails, "
+        "openk will fallback to opening the file with xdg-open. If given an URL as input "
+        "instead of a path, openk will rely on netcache to get the networked content."
+    )
     parser = argparse.ArgumentParser(prog="openk", description=descri)
     parser.add_argument(
         "--mode",
         metavar="MODE",
-        help=_("Which mode should be used to render: normal (default), full or source.\
-                                With HTML, the normal mode try to extract the article."),
+        help=_(
+            "Which mode should be used to render: normal (default), full or source. "
+            "With HTML, the normal mode try to extract the article."
+        ),
     )
     parser.add_argument(
         "--linkmode",
@@ -350,8 +353,10 @@ def main():
         "--cache-validity",
         type=int,
         default=0,
-        help=_("maximum age, in second, of the cached version before \
-                                redownloading a new version"),
+        help=_(
+            "maximum age, in second, of the cached version before "
+            "redownloading a new version"
+        ),
     )
     args = parser.parse_args()
     cache = opencache()

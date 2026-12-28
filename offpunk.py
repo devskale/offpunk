@@ -2500,7 +2500,7 @@ Use "view XX" where XX is a number to view information about link XX.
 # Main function
 def main():
     # Parse args
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=_(__doc__))
     parser.add_argument(
         "--bookmarks", action="store_true", help=_("start with your list of bookmarks")
     )
@@ -2518,8 +2518,10 @@ def main():
     parser.add_argument(
         "--sync",
         action="store_true",
-        help=_("run non-interactively to build cache by exploring lists passed \
-                                as argument. Without argument, all lists are fetched."),
+        help=_(
+            "run non-interactively to build cache by exploring lists passed as argument. "
+            "Without argument, all lists are fetched."
+        ),
     )
     parser.add_argument(
         "--assume-yes",
@@ -2542,8 +2544,10 @@ def main():
     )
     parser.add_argument(
         "--images-mode",
-        help=_("the mode to use to choose which images to download in a HTML page.\
-                             one of (None, readable, full). Warning: full will slowdown your sync."),
+        help=_(
+            "the mode to use to choose which images to download in a HTML page. "
+            "one of (None, readable, full). Warning: full will slowdown your sync."
+        ),
     )
     parser.add_argument(
         "--cache-validity",

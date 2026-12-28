@@ -1079,8 +1079,7 @@ def _fetch_gemini(
             body = fbody.decode(encoding, "replace")
         except UnicodeError:
             raise RuntimeError(
-                _("Could not decode response body using %s\
-                                encoding declared in header!")
+                _("Could not decode response body using %s encoding declared in header!")
                 % encoding
             )
     else:
@@ -1191,9 +1190,8 @@ def fetch(
                     print(_("ERROR3: Connection timed out!"))
             elif isinstance(err, FileExistsError):
                 if print_error:
-                    print(_("""ERROR5: Trying to create a directory which already exists
-                        in the cache : """))
-                print(err)
+                    print(_("ERROR5: Trying to create a directory which already exists in the cache: "))
+                    print(err)
             elif load_HTTP() and isinstance(err, CurlError) and err.args[0] == CURL_BAD_SSL:
                 if print_error:
                     print(_("""ERROR6: Bad SSL certificate:\n"""))
@@ -1249,10 +1247,12 @@ def fetch(
 
 
 def main():
-    descri = _("Netcache is a command-line tool to retrieve, cache and access networked content.\n\
-            By default, netcache will returns a cached version of a given URL, downloading it \
-            only if a cache version doesn't exist. A validity duration, in seconds, can also \
-            be given so netcache downloads the content only if the existing cache is older than the validity.")
+    descri = _(
+        "Netcache is a command-line tool to retrieve, cache and access networked content.\n"
+        "By default, netcache will returns a cached version of a given URL, downloading it "
+        "only if a cache version doesn't exist. A validity duration, in seconds, can also "
+        "be given so netcache downloads the content only if the existing cache is older than the validity."
+    )
     # Parse arguments
     parser = argparse.ArgumentParser(prog="netcache", description=descri)
     parser.add_argument(
@@ -1284,8 +1284,10 @@ def main():
         "--cache-validity",
         type=int,
         default=0,
-        help=_("maximum age, in second, of the cached version before \
-                                redownloading a new version"),
+        help=_(
+            "maximum age, in second, of the cached version before "
+            "redownloading a new version"
+        ),
     )
     # No argument: write help
     parser.add_argument(
