@@ -487,11 +487,14 @@ class AbstractRenderer:
                 last = last.strip()
             if len(last) > self.width:
                 width = self.width - len(self.current_indent) - len(self.r_indent)
+                spaces_left = len(last) - len(last.lstrip())
                 spaces_right = len(last) - len(last.rstrip())
                 # Despite the name, the `drop_whitespace` option (enabled by
                 # default) explicitly preserves whitespace at the start of the
-                # text, so a similar handling of `spaces_left` is not needed.
-                lines = textwrap.wrap(last, width)
+                # text, unless the word is too long with the leading whitespace
+                # but fits without it. `initial_indent` is always preserved.
+                lines = textwrap.wrap(last.lstrip(), width,
+                                      initial_indent=last[:spaces_left])
                 while len(lines) > 1:
                     l = lines.pop(0)
                     self.last_line += l
