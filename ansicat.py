@@ -487,10 +487,11 @@ class AbstractRenderer:
                 last = last.strip()
             if len(last) > self.width:
                 width = self.width - len(self.current_indent) - len(self.r_indent)
-                spaces_left = len(last) - len(last.lstrip())
                 spaces_right = len(last) - len(last.rstrip())
-                lines = textwrap.wrap(last, width, drop_whitespace=True)
-                self.last_line += spaces_left * " "
+                # Despite the name, the `drop_whitespace` option (enabled by
+                # default) explicitly preserves whitespace at the start of the
+                # text, so a similar handling of `spaces_left` is not needed.
+                lines = textwrap.wrap(last, width)
                 while len(lines) > 1:
                     l = lines.pop(0)
                     self.last_line += l
