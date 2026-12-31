@@ -17,6 +17,7 @@
 - add protocol of a page in its title (by JMCS)
 - handle Ctrl+C in interactive sync (by link2xt)
 - don’t pass URL starting with "-" as parameters to curl (by link2xt)
+- FIX: "ansicat" fix the long-standing bug where the last character of a link will not be of the good color (by Maeve Sproule)
 
 ## 3.2 - July 22nd 2026
 PACKAGERS: dependency to "chardet" has been replaced by "charset-normalizer"
